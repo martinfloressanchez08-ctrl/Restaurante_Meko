@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mesón Meko - Tradición de Almería desde 1988</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-highest": "#e5e2dd",
+          "secondary-container": "#e8e2d3",
+          "primary": "#97422d",
+          "on-surface-variant": "#55423e",
+          "inverse-surface": "#31302d",
+          "outline-variant": "#dbc1bb",
+          "surface-variant": "#e5e2dd",
+          "surface-container-high": "#ebe8e3",
+          "on-error": "#ffffff",
+          "primary-fixed": "#ffdad2",
+          "surface-container-lowest": "#ffffff",
+          "surface-dim": "#dcdad5",
+          "surface-container-low": "#f6f3ee",
+          "surface-container": "#f0ede9",
+          "outline": "#88726d",
+          "inverse-on-surface": "#f3f0eb",
+          "surface-tint": "#9a442f",
+          "surface-bright": "#fcf9f4",
+          "tertiary": "#765442",
+          "primary-container": "#b65943",
+          "tertiary-container": "#916d59",
+          "on-background": "#1c1c19",
+          "on-primary-container": "#fffbff",
+          "inverse-primary": "#ffb4a3",
+          "surface": "#fcf9f4",
+          "on-primary": "#ffffff",
+          "secondary": "#625e53",
+          "on-secondary": "#ffffff",
+          "background": "#fcf9f4",
+          "on-surface": "#1c1c19",
+          "brand-terracotta": "#C0614A",
+          "brand-cream": "#F5EFE0",
+          "brand-offwhite": "#FAF7F2",
+          "brand-darkbrown": "#3E2723"
+        },
+        borderRadius: {
+          "DEFAULT": "0.5rem",
+          "sm": "0.25rem",
+          "md": "0.75rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          "display": ["Playfair Display", "serif"],
+          "body": ["Source Sans 3", "sans-serif"],
+        },
+        boxShadow: {
+          "sunbaked": "0 10px 25px -5px rgba(192, 97, 74, 0.15), 0 8px 10px -6px rgba(192, 97, 74, 0.1)"
+        },
+        maxWidth: {
+          "site": "1200px"
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; }
+
+  body { font-family: 'Source Sans 3', sans-serif; background: #FAF7F2; color: #1c1c19; overflow-x: hidden; }
+
+  .font-display { font-family: 'Playfair Display', serif; }
+
+  .texture-overlay {
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
+    opacity: 0.03;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Nav active link */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #C0614A;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  /* Menu dot leaders */
+  .dish-row { display: flex; align-items: baseline; gap: 8px; }
+  .dish-dots {
+    flex: 1;
+    border-bottom: 1.5px dotted #dbc1bb;
+    margin-bottom: 4px;
+  }
+
+  /* Gallery hover */
+  .gallery-item { overflow: hidden; }
+  .gallery-item img { transition: transform 0.6s ease; }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  /* Card hover */
+  .menu-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(192,97,74,0.15); }
+
+  /* Product card */
+  .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(60,39,35,0.12); }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: block; }
+
+  /* Reservation input */
+  .res-input {
+    border: 1px solid #dbc1bb;
+    background: #F5EFE0;
+    border-radius: 0.5rem;
+    padding: 12px 16px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    color: #1c1c19;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .res-input:focus { border-color: #C0614A; box-shadow: 0 0 0 2px rgba(192,97,74,0.15); }
+
+  /* Chip */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(62,39,35,0.3);
+    border-radius: 9999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #55423e;
+  }
+
+  /* Section divider */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto;
+    width: fit-content;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: #dbc1bb;
+  }
+
+  /* Parallax hero */
+  @media (min-width: 768px) {
+    .hero-img { transform: scale(1.1); transition: transform 0.1s linear; }
+  }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #3E2723;
+    color: #FAF7F2;
+    padding: 14px 28px;
+    border-radius: 9999px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    z-index: 9999;
+    transition: transform 0.4s ease;
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+
+<body class="relative">
+<div class="texture-overlay"></div>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 w-full z-50 bg-brand-offwhite/95 backdrop-blur-md border-b border-outline-variant/20 transition-shadow duration-300">
+  <div class="max-w-site mx-auto flex justify-between items-center px-6 py-4">
+    <!-- Logo -->
+    <a href="#inicio" class="font-display text-2xl font-bold text-primary tracking-tight">Mesón Meko</a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#inicio"   class="nav-link active text-primary font-semibold text-sm tracking-wide uppercase">Inicio</a>
+      <a href="#menu"     class="nav-link text-on-surface-variant text-sm tracking-wide uppercase hover:text-primary transition-colors">Menú</a>
+      <a href="#nosotros" class="nav-link text-on-surface-variant text-sm tracking-wide uppercase hover:text-primary transition-colors">Nosotros</a>
+      <a href="#galeria"  class="nav-link text-on-surface-variant text-sm tracking-wide uppercase hover:text-primary transition-colors">Galería</a>
+      <a href="#tienda"   class="nav-link text-on-surface-variant text-sm tracking-wide uppercase hover:text-primary transition-colors">Tienda</a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-5">
+      <span class="text-on-surface-variant text-sm">+34 950 47 93 76</span>
+      <a href="#reservas" class="bg-brand-terracotta text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-primary-container transition-all duration-300 hover:scale-[1.02] shadow-sunbaked">
+        Reservar mesa
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button onclick="toggleMenu()" class="md:hidden text-primary p-1">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-brand-offwhite border-t border-outline-variant/20 px-6 pb-6 pt-4">
+    <div class="flex flex-col gap-4">
+      <a href="#inicio"   onclick="toggleMenu()" class="text-primary font-semibold text-sm tracking-wide uppercase">Inicio</a>
+      <a href="#menu"     onclick="toggleMenu()" class="text-on-surface-variant text-sm tracking-wide uppercase">Menú</a>
+      <a href="#nosotros" onclick="toggleMenu()" class="text-on-surface-variant text-sm tracking-wide uppercase">Nosotros</a>
+      <a href="#galeria"  onclick="toggleMenu()" class="text-on-surface-variant text-sm tracking-wide uppercase">Galería</a>
+      <a href="#tienda"   onclick="toggleMenu()" class="text-on-surface-variant text-sm tracking-wide uppercase">Tienda</a>
+      <a href="#reservas" onclick="toggleMenu()" class="bg-brand-terracotta text-white text-sm font-semibold px-5 py-3 rounded-lg text-center mt-2 shadow-sunbaked">
+        Reservar mesa
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<header id="inicio" class="relative min-h-screen flex items-center justify-center pt-20">
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <img
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH3X2zu5bgW5T6ZIGRk5ZGiMOO6QTx56_TF3A5aPvAqFvFrimu5Dt0jMez6DRtIswTDWeqTT5y-vaKOTXH_8Hl4_qwpJ2pt5UCxOsLmQFCsbZLLtRoBTyF8wIyCXeS8Cd61qS2iNdcSNxcbRHVPRF3dZcQmAJ1j6c0BODcdG1P9LO6zNjXh78NpUiMTBbxCpX2RaDNTBB03ibx-e-BF32WK4qEGCPKg3bNEX_6qFGs4hB9KrZsbGmCqUJSwajih8IqOz5a4EB9r48"
+      alt="Caracoles en salsa tradicional de Mesón Meko"
+      class="hero-img w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-darkbrown/70 via-brand-darkbrown/55 to-brand-darkbrown/75"></div>
+  </div>
+
+  <div class="relative z-10 max-w-site mx-auto px-6 text-center">
+    <!-- Badge -->
+    <div class="reveal inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full mb-8">
+      <span class="material-symbols-outlined text-brand-terracotta" style="font-size:16px">local_fire_department</span>
+      <span class="text-brand-cream text-xs font-semibold tracking-widest uppercase">Receta original desde 1988</span>
+    </div>
+
+    <h1 class="reveal reveal-delay-1 font-display text-4xl md:text-6xl font-bold text-brand-cream mb-6 max-w-4xl mx-auto leading-tight tracking-tight drop-shadow-lg">
+      Los mejores Caracoles en Salsa del mundo, desde 1988
+    </h1>
+
+    <p class="reveal reveal-delay-2 text-lg text-brand-offwhite/85 mb-10 max-w-2xl mx-auto leading-relaxed">
+      Restaurante familiar en el corazón de Turre, Almería.<br class="hidden md:block"/>
+      Tradición culinaria servida con el calor del sur.
+    </p>
+
+    <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#menu" class="w-full sm:w-auto bg-brand-terracotta text-white font-semibold px-8 py-4 rounded-lg hover:bg-primary-container transition-all duration-300 hover:scale-[1.02] shadow-sunbaked text-center">
+        Ver el menú
+      </a>
+      <a href="#reservas" class="w-full sm:w-auto border-2 border-brand-cream text-brand-cream font-semibold px-8 py-4 rounded-lg hover:bg-brand-cream/10 transition-all duration-300 text-center">
+        Reservar mesa
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="reveal reveal-delay-4 mt-16 flex flex-col items-center gap-2 opacity-60">
+      <span class="text-brand-cream text-xs tracking-widest uppercase">Descubrir</span>
+      <span class="material-symbols-outlined text-brand-cream animate-bounce">keyboard_arrow_down</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     STATS BAR
+═══════════════════════════════════════════ -->
+<section class="relative z-10 bg-brand-darkbrown text-brand-cream">
+  <div class="max-w-site mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal">
+      <div class="font-display text-4xl font-bold text-brand-terracotta mb-1">1988</div>
+      <div class="text-sm text-brand-cream/70 tracking-wider uppercase">Fundado</div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="font-display text-4xl font-bold text-brand-terracotta mb-1">35+</div>
+      <div class="text-sm text-brand-cream/70 tracking-wider uppercase">Años de tradición</div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="font-display text-4xl font-bold text-brand-terracotta mb-1">3</div>
+      <div class="text-sm text-brand-cream/70 tracking-wider uppercase">Generaciones</div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="font-display text-4xl font-bold text-brand-terracotta mb-1">★ 4.8</div>
+      <div class="text-sm text-brand-cream/70 tracking-wider uppercase">Valoración media</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MENÚ
+═══════════════════════════════════════════ -->
+<section id="menu" class="py-24 md:py-32 bg-brand-offwhite relative z-10">
+  <div class="max-w-site mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <div class="ornament mb-5">
+        <span class="material-symbols-outlined text-brand-terracotta" style="font-size:18px">restaurant</span>
+      </div>
+      <p class="text-xs font-semibold tracking-widest uppercase text-brand-terracotta mb-3">Nuestra carta</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-on-surface mb-4">El Menú</h2>
+      <p class="text-on-surface-variant text-lg max-w-xl mx-auto leading-relaxed">
+        Platos elaborados con productos de la huerta almeriense y recetas de siempre.
+      </p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+      <button onclick="filterMenu('todo')" class="menu-tab active bg-brand-terracotta text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-200">Todo</button>
+      <button onclick="filterMenu('especialidades')" class="menu-tab bg-brand-cream text-on-surface-variant text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-outline-variant/30">Especialidades</button>
+      <button onclick="filterMenu('entrantes')" class="menu-tab bg-brand-cream text-on-surface-variant text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-outline-variant/30">Entrantes</button>
+      <button onclick="filterMenu('carnes')" class="menu-tab bg-brand-cream text-on-surface-variant text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-outline-variant/30">Carnes</button>
+      <button onclick="filterMenu('postres')" class="menu-tab bg-brand-cream text-on-surface-variant text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:bg-outline-variant/30">Postres</button>
+    </div>
+
+    <!-- Menu Cards Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Especialidad: Caracoles -->
+      <div class="menu-card menu-item bg-brand-cream rounded-xl overflow-hidden reveal" data-cat="especialidades">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH3X2zu5bgW5T6ZIGRk5ZGiMOO6QTx56_TF3A5aPvAqFvFrimu5Dt0jMez6DRtIswTDWeqTT5y-vaKOTXH_8Hl4_qwpJ2pt5UCxOsLmQFCsbZLLtRoBTyF8wIyCXeS8Cd61qS2iNdcSNxcbRHVPRF3dZcQmAJ1j6c0BODcdG1P9LO6zNjXh78NpUiMTBbxCpX2RaDNTBB03ibx-e-BF32WK4qEGCPKg3bNEX_6qFGs4hB9KrZsbGmCqUJSwajih8IqOz5a4EB9r48"
+            alt="Caracoles en salsa" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+          <div class="absolute top-3 left-3"><span class="chip bg-brand-terracotta/10 border-brand-terracotta/40 text-brand-terracotta">Casa</span></div>
+        </div>
+        <div class="p-5">
+          <div class="dish-row mb-1">
+            <span class="font-display font-semibold text-lg text-on-surface">Caracoles en Salsa</span>
+            <div class="dish-dots"></div>
+            <span class="font-display font-bold text-brand-terracotta text-lg">9,50 €</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">La receta original de la familia, cocinada a fuego lento con hierbas del campo almeriense. Plato estrella desde 1988.</p>
+          <div class="mt-3 flex gap-2">
+            <span class="chip">Sin gluten</span>
+            <span class="chip">⭐ Signature</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Especialidad: Migas -->
+      <div class="menu-card menu-item bg-brand-cream rounded-xl overflow-hidden reveal reveal-delay-1" data-cat="especialidades">
+        <div class="relative h-52 bg-surface-container-high flex items-center justify-center overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80"
+            alt="Migas Almerienses" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+          <div class="absolute top-3 left-3"><span class="chip bg-brand-terracotta/10 border-brand-terracotta/40 text-brand-terracotta">Casa</span></div>
+        </div>
+        <div class="p-5">
+          <div class="dish-row mb-1">
+            <span class="font-display font-semibold text-lg text-on-surface">Migas Almerienses</span>
+            <div class="dish-dots"></div>
+            <span class="font-display font-bold text-brand-terracotta text-lg">8,00 €</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Migas tradicionales con pimientos, chorizo y uvas pasas. Un desayuno tardío que se convirtió en leyenda.</p>
+          <div class="mt-3"><span class="chip">Vegetariano opción</span></div>
+        </div>
+      </div>
+
+      <!-- Entrante: Ensaladilla -->
+      <div class="menu-card menu-item bg-brand-cream rounded-xl overflow-hidden reveal reveal-delay-2" data-cat="entrantes">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80"
+            alt="Ensaladilla" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+        </div>
+        <div class="p-5">
+          <div class="dish-row mb-1">
+            <span class="font-display font-semibold text-lg text-on-surface">Ensaladilla de la Casa</span>
+            <div class="dish-dots"></div>
+            <span class="font-display font-bold text-brand-terracotta text-lg">5,50 €</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Con atún fresco del Mediterráneo y mahonesa artesana. Receta de la abuela Meko.</p>
+          <div class="mt-3"><span class="chip">Sin gluten</span></div>
+        </div>
+      </div>
+
+      <!-- Carne: Choto -->
+      <div class="menu-card menu-item bg-brand-cream rounded-xl overflow-hidden reveal" data-cat="carnes">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600&q=80"
+            alt="Choto al ajillo" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+        </div>
+        <div class="p-5">
+          <div class="dish-row mb-1">
+            <span class="font-display font-semibold text-lg text-on-surface">Choto al Ajillo</span>
+            <div class="dish-dots"></div>
+            <span class="font-display font-bold text-brand-terracotta text-lg">14,50 €</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Cabrito lechal de la sierra de los Filabres, asado lentamente con ajo, tomillo y aceite de oliva virgen.</p>
+          <div class="mt-3"><span class="chip">Sin gluten</span></div>
+        </div>
+      </div>
+
+      <!-- Entrante: Berenjenas -->
+      <div class="menu-card menu-item bg-brand-cream rounded-xl overflow-hidden reveal reveal-delay-1" data-cat="entrantes">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?w=600&q=80"
+            alt="Berenjenas" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+        </div>
+        <div class="p-5">
+          <div class="dish-row mb-1">
+            <span class="font-display font-semibold text-lg text-on-surface">Berenjenas Fritas</span>
+            <div class="dish-dots"></div>
+            <span class="font-display font-bold text-brand-terracotta text-lg">6,50 €</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Berenjenas de Almería en tempura ligera, con miel de caña y sal de escamas. Crujientes y melosas.</p>
+          <div class="mt-3"><span class="chip">Vegetariano</span></div>
+        </div>
+      </div>
+
+      <!-- Postre: Torrijas -->
+      <div class="menu-card menu-item bg-brand-cream rounded-xl overflow-hidden reveal reveal-delay-2" data-cat="postres">
+        <div class="relative h-52 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80"
+            alt="Torrijas" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+        </div>
+        <div class="p-5">
+          <div class="dish-row mb-1">
+            <span class="font-display font-semibold text-lg text-on-surface">Torrija de la Abuela</span>
+            <div class="dish-dots"></div>
+            <span class="font-display font-bold text-brand-terracotta text-lg">4,00 €</span>
+          </div>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Pan brioche empapado en leche entera, frito en aceite de oliva y cubierto de canela y azúcar morena.</p>
+          <div class="mt-3"><span class="chip">Casero</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA ver carta completa -->
+    <div class="text-center mt-12 reveal">
+      <p class="text-on-surface-variant mb-4">¿Quieres ver la carta completa?</p>
+      <a href="mailto:info@mesonmeko.com" class="inline-flex items-center gap-2 border-2 border-brand-terracotta text-brand-terracotta font-semibold px-7 py-3 rounded-lg hover:bg-brand-terracotta hover:text-white transition-all duration-300">
+        <span class="material-symbols-outlined" style="font-size:18px">mail</span>
+        Solicitar carta completa
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NOSOTROS
+═══════════════════════════════════════════ -->
+<section id="nosotros" class="py-24 md:py-32 bg-surface-container-low relative z-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <!-- Imagen -->
+      <div class="reveal relative">
+        <div class="rounded-xl overflow-hidden shadow-sunbaked">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+            alt="Interior del Mesón Meko" class="w-full h-[480px] object-cover"/>
+        </div>
+        <!-- Badge flotante -->
+        <div class="absolute -bottom-6 -right-4 md:-right-8 bg-brand-darkbrown text-brand-cream px-6 py-4 rounded-xl shadow-sunbaked">
+          <div class="font-display text-3xl font-bold text-brand-terracotta">1988</div>
+          <div class="text-xs text-brand-cream/70 tracking-wider uppercase mt-0.5">Desde siempre</div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="reveal reveal-delay-1 mt-8 md:mt-0">
+        <div class="ornament justify-start mb-5" style="margin:0 0 20px 0">
+          <p class="text-xs font-semibold tracking-widest uppercase text-brand-terracotta">Nuestra historia</p>
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-on-surface mb-6 leading-tight">
+          Un mesón de familia,<br/><em class="not-italic text-primary">sabor de siempre</em>
+        </h2>
+        <p class="text-on-surface-variant text-lg leading-relaxed mb-5">
+          En 1988, la familia Meko abrió las puertas de este mesón en el corazón de Turre con una única misión: compartir la cocina de siempre, la que se hereda, la que huele a leña y a guiso lento.
+        </p>
+        <p class="text-on-surface-variant text-lg leading-relaxed mb-8">
+          Hoy, tres generaciones después, seguimos cocinando con los mismos productos de la huerta almeriense, las mismas recetas de la abuela y el mismo amor por la tradición. Porque la buena cocina no caduca.
+        </p>
+
+        <!-- Valores -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-brand-terracotta/10 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">eco</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm mb-0.5">Producto local</div>
+              <div class="text-on-surface-variant text-sm">Directamente de la huerta almeriense</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-brand-terracotta/10 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">family_restroom</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm mb-0.5">Negocio familiar</div>
+              <div class="text-on-surface-variant text-sm">Tres generaciones en la cocina</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-brand-terracotta/10 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">outdoor_grill</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm mb-0.5">Cocina tradicional</div>
+              <div class="text-on-surface-variant text-sm">Recetas originales sin atajos</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-brand-terracotta/10 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">favorite</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm mb-0.5">Calor andaluz</div>
+              <div class="text-on-surface-variant text-sm">Cada cliente es parte de la familia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIOS
+═══════════════════════════════════════════ -->
+<section class="py-24 bg-brand-offwhite relative z-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <p class="text-xs font-semibold tracking-widest uppercase text-brand-terracotta mb-3">Lo que dicen</p>
+      <h2 class="font-display text-4xl font-bold text-on-surface">Opiniones de nuestros clientes</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal bg-brand-cream rounded-xl p-7 border border-outline-variant/20">
+        <div class="flex gap-1 mb-4">
+          <span class="text-brand-terracotta">★★★★★</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-5 italic font-display text-lg">"Los caracoles más auténticos que he probado en mi vida. Vine de visita a Turre y acabé viniendo tres días seguidos."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-brand-terracotta rounded-full flex items-center justify-center text-white font-bold">M</div>
+          <div>
+            <div class="font-semibold text-on-surface text-sm">María G.</div>
+            <div class="text-on-surface-variant text-xs">Granada</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 bg-brand-cream rounded-xl p-7 border border-outline-variant/20">
+        <div class="flex gap-1 mb-4">
+          <span class="text-brand-terracotta">★★★★★</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-5 italic font-display text-lg">"Llevamos 10 años viniendo cada verano. La calidad nunca baja y el trato es siempre como en casa. Imprescindible en Almería."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold">J</div>
+          <div>
+            <div class="font-semibold text-on-surface text-sm">Juan & Ana</div>
+            <div class="text-on-surface-variant text-xs">Madrid</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2 bg-brand-cream rounded-xl p-7 border border-outline-variant/20">
+        <div class="flex gap-1 mb-4">
+          <span class="text-brand-terracotta">★★★★★</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-5 italic font-display text-lg">"Impossible to find better traditional Andalusian food. The snails are legendary. A hidden gem in the hills of Almería."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-tertiary rounded-full flex items-center justify-center text-white font-bold">S</div>
+          <div>
+            <div class="font-semibold text-on-surface text-sm">Sarah K.</div>
+            <div class="text-on-surface-variant text-xs">United Kingdom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GALERÍA
+═══════════════════════════════════════════ -->
+<section id="galeria" class="py-24 md:py-32 bg-surface-container-low relative z-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <p class="text-xs font-semibold tracking-widest uppercase text-brand-terracotta mb-3">Momentos</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-on-surface mb-4">Galería</h2>
+      <p class="text-on-surface-variant text-lg max-w-lg mx-auto">Una ventana a nuestros platos, nuestro rincón y el ambiente del sur.</p>
+    </div>
+
+    <!-- Masonry-style grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      <div class="gallery-item rounded-xl overflow-hidden col-span-1 row-span-1 reveal h-52 md:h-64">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Salón del mesón" class="w-full h-full object-cover"/>
+      </div>
+      <div class="gallery-item rounded-xl overflow-hidden col-span-1 row-span-1 reveal reveal-delay-1 h-52 md:h-64">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH3X2zu5bgW5T6ZIGRk5ZGiMOO6QTx56_TF3A5aPvAqFvFrimu5Dt0jMez6DRtIswTDWeqTT5y-vaKOTXH_8Hl4_qwpJ2pt5UCxOsLmQFCsbZLLtRoBTyF8wIyCXeS8Cd61qS2iNdcSNxcbRHVPRF3dZcQmAJ1j6c0BODcdG1P9LO6zNjXh78NpUiMTBbxCpX2RaDNTBB03ibx-e-BF32WK4qEGCPKg3bNEX_6qFGs4hB9KrZsbGmCqUJSwajih8IqOz5a4EB9r48" alt="Caracoles en salsa" class="w-full h-full object-cover"/>
+      </div>
+      <div class="gallery-item rounded-xl overflow-hidden col-span-1 row-span-2 reveal reveal-delay-2 h-[430px] md:h-[536px]">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Cocina del mesón" class="w-full h-full object-cover"/>
+      </div>
+      <div class="gallery-item rounded-xl overflow-hidden col-span-2 reveal h-52 md:h-64">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=900&q=80" alt="Platos de la carta" class="w-full h-full object-cover"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TIENDA ONLINE
+═══════════════════════════════════════════ -->
+<section id="tienda" class="py-24 md:py-32 bg-brand-offwhite relative z-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <p class="text-xs font-semibold tracking-widest uppercase text-brand-terracotta mb-3">Llévate el sabor a casa</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-on-surface mb-4">Tienda Online</h2>
+      <p class="text-on-surface-variant text-lg max-w-xl mx-auto leading-relaxed">
+        Nuestros productos artesanos, envasados con cariño para que puedas disfrutar del Mesón Meko en cualquier parte del mundo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Producto 1 -->
+      <div class="product-card reveal bg-brand-cream rounded-xl overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1471943038396-943b1833e949?w=600&q=80"
+            alt="Salsa de Caracoles artesana" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+          <div class="absolute top-3 right-3 bg-brand-terracotta text-white text-xs font-bold px-3 py-1 rounded-full">Best seller</div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-xl font-semibold text-on-surface mb-2">Salsa Tradicional Meko</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-4">La receta original de 1988 en un tarro. 350g de salsa artesana lista para calentar.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-2xl font-bold text-brand-terracotta">8,95 €</span>
+            <button onclick="addToCart(this, 'Salsa Tradicional Meko')" class="bg-brand-terracotta text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary-container transition-all hover:scale-[1.02] shadow-sunbaked flex items-center gap-1.5">
+              <span class="material-symbols-outlined" style="font-size:16px">add_shopping_cart</span>
+              Añadir
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="product-card reveal reveal-delay-1 bg-brand-cream rounded-xl overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80"
+            alt="Aceite de Oliva" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-xl font-semibold text-on-surface mb-2">Aceite de Oliva Virgen Extra</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-4">Del olivar familiar en las colinas de Turre. Cosecha propia, primera prensada en frío. 500ml.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-2xl font-bold text-brand-terracotta">12,50 €</span>
+            <button onclick="addToCart(this, 'Aceite Virgen Extra')" class="bg-brand-terracotta text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary-container transition-all hover:scale-[1.02] shadow-sunbaked flex items-center gap-1.5">
+              <span class="material-symbols-outlined" style="font-size:16px">add_shopping_cart</span>
+              Añadir
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="product-card reveal reveal-delay-2 bg-brand-cream rounded-xl overflow-hidden">
+        <div class="relative h-56 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1618889482923-38250401a84e?w=600&q=80"
+            alt="Especias" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+          <div class="absolute top-3 right-3 bg-tertiary text-white text-xs font-bold px-3 py-1 rounded-full">Nuevo</div>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-xl font-semibold text-on-surface mb-2">Mezcla de Especias Meko</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed mb-4">El secreto de nuestra salsa. Mezcla de hierbas y especias del campo almeriense. 80g.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-2xl font-bold text-brand-terracotta">6,95 €</span>
+            <button onclick="addToCart(this, 'Mezcla de Especias Meko')" class="bg-brand-terracotta text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary-container transition-all hover:scale-[1.02] shadow-sunbaked flex items-center gap-1.5">
+              <span class="material-symbols-outlined" style="font-size:16px">add_shopping_cart</span>
+              Añadir
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Envíos -->
+    <div class="mt-12 bg-brand-cream rounded-xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 reveal border border-outline-variant/20">
+      <div class="flex items-center gap-4 flex-1">
+        <div class="w-12 h-12 bg-brand-terracotta/10 rounded-xl flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-brand-terracotta">local_shipping</span>
+        </div>
+        <div>
+          <div class="font-semibold text-on-surface">Envío a toda España</div>
+          <div class="text-on-surface-variant text-sm">Gastos de envío gratis en pedidos mayores de 40€</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 flex-1">
+        <div class="w-12 h-12 bg-brand-terracotta/10 rounded-xl flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-brand-terracotta">verified</span>
+        </div>
+        <div>
+          <div class="font-semibold text-on-surface">Producto artesano garantizado</div>
+          <div class="text-on-surface-variant text-sm">Sin conservantes ni aditivos artificiales</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 flex-1">
+        <div class="w-12 h-12 bg-brand-terracotta/10 rounded-xl flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-brand-terracotta">support_agent</span>
+        </div>
+        <div>
+          <div class="font-semibold text-on-surface">Atención personalizada</div>
+          <div class="text-on-surface-variant text-sm">Pedidos especiales: info@mesonmeko.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     RESERVAS
+═══════════════════════════════════════════ -->
+<section id="reservas" class="py-24 md:py-32 relative z-10 overflow-hidden">
+  <!-- Background con imagen -->
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=70" alt="Ambiente" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-brand-darkbrown/85"></div>
+  </div>
+
+  <div class="relative z-10 max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <!-- Texto -->
+      <div class="reveal text-brand-cream">
+        <p class="text-xs font-semibold tracking-widest uppercase text-brand-terracotta mb-4">Reserva tu mesa</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 leading-tight">
+          Te esperamos<br/>en Turre
+        </h2>
+        <p class="text-brand-cream/80 text-lg leading-relaxed mb-8">
+          Reserva tu mesa y ven a disfrutar de la auténtica cocina almeriense. Grupos, cumpleaños y celebraciones bienvenidos.
+        </p>
+        <!-- Info -->
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 border border-brand-cream/20 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">location_on</span>
+            </div>
+            <div>
+              <div class="text-brand-cream font-semibold">Calle Málaga 11, Turre</div>
+              <div class="text-brand-cream/60 text-sm">04639 Turre, Almería</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 border border-brand-cream/20 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">schedule</span>
+            </div>
+            <div>
+              <div class="text-brand-cream font-semibold">Horario</div>
+              <div class="text-brand-cream/60 text-sm">Lun–Vie: 13:00–16:00 · 20:00–23:00<br/>Sáb–Dom: 13:00–16:30 · 20:00–23:30</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 border border-brand-cream/20 rounded-lg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-brand-terracotta" style="font-size:20px">call</span>
+            </div>
+            <div>
+              <div class="text-brand-cream font-semibold">+34 950 47 93 76</div>
+              <div class="text-brand-cream/60 text-sm">También por WhatsApp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="reveal reveal-delay-1">
+        <div class="bg-brand-offwhite rounded-xl p-7 md:p-8 shadow-sunbaked">
+          <h3 class="font-display text-2xl font-bold text-on-surface mb-6">Solicitar reserva</h3>
+          <form onsubmit="handleReservation(event)" class="flex flex-col gap-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold tracking-wider uppercase text-on-surface-variant mb-2">Nombre</label>
+                <input type="text" placeholder="Tu nombre" class="res-input" required/>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold tracking-wider uppercase text-on-surface-variant mb-2">Teléfono</label>
+                <input type="tel" placeholder="+34 6xx xxx xxx" class="res-input" required/>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold tracking-wider uppercase text-on-surface-variant mb-2">Fecha</label>
+                <input type="date" class="res-input" required/>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold tracking-wider uppercase text-on-surface-variant mb-2">Hora</label>
+                <select class="res-input">
+                  <option>13:00</option><option>13:30</option><option>14:00</option>
+                  <option>14:30</option><option>20:00</option><option>20:30</option>
+                  <option>21:00</option><option>21:30</option><option>22:00</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold tracking-wider uppercase text-on-surface-variant mb-2">Comensales</label>
+              <select class="res-input">
+                <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+                <option>4 personas</option><option>5 personas</option><option>6 personas</option>
+                <option>7-10 personas (grupo)</option><option>+10 personas (consultar)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold tracking-wider uppercase text-on-surface-variant mb-2">Notas (opcional)</label>
+              <textarea placeholder="Alergias, celebraciones especiales..." class="res-input" rows="3" style="resize:none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-brand-terracotta text-white font-semibold py-4 rounded-lg hover:bg-primary-container transition-all duration-300 hover:scale-[1.01] shadow-sunbaked mt-2 flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined" style="font-size:18px">event_available</span>
+              Confirmar reserva
+            </button>
+            <p class="text-on-surface-variant text-xs text-center">Te confirmaremos por teléfono en menos de 24h</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-brand-darkbrown text-brand-cream relative z-10 pt-20 pb-10">
+  <div class="max-w-site mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+      <!-- Brand -->
+      <div class="col-span-1 md:col-span-1">
+        <div class="font-display text-2xl font-bold text-brand-terracotta mb-3">Mesón Meko</div>
+        <p class="text-brand-cream/60 text-sm leading-relaxed">
+          Tradición familiar y sabor auténtico en cada plato desde 1988.
+        </p>
+        <!-- Redes sociales -->
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="w-9 h-9 border border-brand-cream/20 rounded-lg flex items-center justify-center hover:border-brand-terracotta hover:text-brand-terracotta transition-colors">
+            <span class="material-symbols-outlined" style="font-size:18px">share</span>
+          </a>
+          <a href="mailto:info@mesonmeko.com" class="w-9 h-9 border border-brand-cream/20 rounded-lg flex items-center justify-center hover:border-brand-terracotta hover:text-brand-terracotta transition-colors">
+            <span class="material-symbols-outlined" style="font-size:18px">mail</span>
+          </a>
+          <a href="tel:+34950479376" class="w-9 h-9 border border-brand-cream/20 rounded-lg flex items-center justify-center hover:border-brand-terracotta hover:text-brand-terracotta transition-colors">
+            <span class="material-symbols-outlined" style="font-size:18px">call</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Enlaces -->
+      <div class="col-span-1">
+        <h4 class="text-xs font-semibold tracking-widest uppercase text-brand-cream/50 mb-4">Navegación</h4>
+        <ul class="space-y-3">
+          <li><a href="#inicio"   class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Inicio</a></li>
+          <li><a href="#menu"     class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Menú</a></li>
+          <li><a href="#nosotros" class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Nosotros</a></li>
+          <li><a href="#galeria"  class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Galería</a></li>
+          <li><a href="#tienda"   class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Tienda</a></li>
+          <li><a href="#reservas" class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Reservas</a></li>
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="col-span-1">
+        <h4 class="text-xs font-semibold tracking-widest uppercase text-brand-cream/50 mb-4">Contacto</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-2 text-brand-cream/70 text-sm">
+            <span class="material-symbols-outlined text-brand-terracotta shrink-0" style="font-size:16px;margin-top:1px">location_on</span>
+            Calle Málaga 11, Turre<br/>04639 Almería
+          </li>
+          <li class="flex items-center gap-2 text-brand-cream/70 text-sm">
+            <span class="material-symbols-outlined text-brand-terracotta" style="font-size:16px">call</span>
+            +34 950 47 93 76
+          </li>
+          <li class="flex items-center gap-2 text-brand-cream/70 text-sm">
+            <span class="material-symbols-outlined text-brand-terracotta" style="font-size:16px">mail</span>
+            info@mesonmeko.com
+          </li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-span-1">
+        <h4 class="text-xs font-semibold tracking-widest uppercase text-brand-cream/50 mb-4">Legal</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Aviso Legal</a></li>
+          <li><a href="#" class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Política de Privacidad</a></li>
+          <li><a href="#" class="text-brand-cream/70 text-sm hover:text-brand-terracotta transition-colors">Política de Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-brand-cream/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-brand-cream/40 text-sm">© 2024 Mesón Meko. Tradición de Almería. Todos los derechos reservados.</p>
+      <p class="text-brand-cream/30 text-xs">Hecho con ❤️ en Turre, Almería</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div id="toast">✓ Producto añadido al carrito</div>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 20px -2px rgba(62,39,35,0.15)'
+      : 'none';
+  });
+
+  // Menu filter tabs
+  function filterMenu(cat) {
+    const items = document.querySelectorAll('.menu-item');
+    const tabs  = document.querySelectorAll('.menu-tab');
+    tabs.forEach(t => {
+      t.classList.remove('bg-brand-terracotta', 'text-white');
+      t.classList.add('bg-brand-cream', 'text-on-surface-variant');
+    });
+    event.target.classList.add('bg-brand-terracotta', 'text-white');
+    event.target.classList.remove('bg-brand-cream', 'text-on-surface-variant');
+    items.forEach(item => {
+      if (cat === 'todo' || item.dataset.cat === cat) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Add to cart
+  function addToCart(btn, product) {
+    const toast = document.getElementById('toast');
+    toast.textContent = `✓ "${product}" añadido al carrito`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+    btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px">check</span> Añadido';
+    btn.classList.add('bg-secondary');
+    btn.classList.remove('bg-brand-terracotta');
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px">add_shopping_cart</span> Añadir';
+      btn.classList.remove('bg-secondary');
+      btn.classList.add('bg-brand-terracotta');
+    }, 2500);
+  }
+
+  // Reservation form
+  function handleReservation(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.textContent = '✓ Reserva enviada. Te confirmaremos pronto!';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    e.target.reset();
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks  = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.remove('active', 'text-primary', 'font-semibold');
+      l.classList.add('text-on-surface-variant');
+      if (l.getAttribute('href') === '#' + current) {
+        l.classList.add('active', 'text-primary', 'font-semibold');
+        l.classList.remove('text-on-surface-variant');
+      }
+    });
+  });
+</script>
+</body>
+</html>
